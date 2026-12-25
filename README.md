@@ -222,16 +222,12 @@ An [Agent Skill](https://agentskills.io/) teaches coding assistants to pipe sear
 npx jev-reranker skills install --claude-code           # this project
 npx jev-reranker skills install --claude-code --global  # every project
 npx jev-reranker skills install --codex
+npx jev-reranker skills install --antigravity           # this project
+npx jev-reranker skills install --antigravity --global  # every project
 ```
 
 `--path <dir>` installs it anywhere else. The skill matches the installed CLI version, so run the
 command again after upgrading.
-
-For Antigravity CLI, install the skill from the main branch.
-
-```sh
-agy plugin install https://github.com/shinpr/jev-reranker
-```
 
 ## Benchmarks
 

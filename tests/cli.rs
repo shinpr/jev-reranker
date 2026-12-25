@@ -1240,6 +1240,14 @@ fn skills_install_writes_the_bundled_skill_to_each_target() -> Result<(), Box<dy
             home.join(".claude/skills/jev-reranker/SKILL.md"),
         ),
         (
+            vec!["--antigravity"],
+            root.join(".agents/skills/jev-reranker/SKILL.md"),
+        ),
+        (
+            vec!["--antigravity", "--global"],
+            home.join(".gemini/config/skills/jev-reranker/SKILL.md"),
+        ),
+        (
             vec!["--codex", "--project"],
             root.join(".codex/skills/jev-reranker/SKILL.md"),
         ),

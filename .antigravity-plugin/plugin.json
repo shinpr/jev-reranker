@@ -1,5 +1,0 @@
-{
-  "name": "jev-reranker",
-  "version": "0.1.8",
-  "description": "Rerank search results with Jev before answering."
-}
