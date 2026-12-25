@@ -17,7 +17,7 @@ pub enum SkillsCommand {
 }
 
 #[derive(Clone, Debug, PartialEq, Args)]
-#[command(group(clap::ArgGroup::new("target").required(true).args(["claude_code", "codex", "path"])))]
+#[command(group(clap::ArgGroup::new("target").required(true).args(["claude_code", "codex", "antigravity", "path"])))]
 #[expect(
     clippy::struct_excessive_bools,
     reason = "Each bool is an independent command-line flag."
@@ -30,6 +30,10 @@ pub struct InstallArgs {
     /// Install for Codex, in $CODEX_HOME/skills (or ~/.codex/skills) unless --project is given.
     #[arg(long)]
     pub codex: bool,
+
+    /// Install for Antigravity CLI, in ./.agents/skills or ~/.gemini/config/skills with --global.
+    #[arg(long)]
+    pub antigravity: bool,
 
     /// Install for the current user instead of this project.
     #[arg(long, conflicts_with_all = ["project", "path"])]
@@ -71,6 +75,12 @@ fn target_directory(args: &InstallArgs) -> Result<PathBuf, AppError> {
                     || home().map(|home| home.join(".codex")),
                     |value| Ok(PathBuf::from(value)),
                 )?
+        }
+    } else if args.antigravity {
+        if args.global {
+            home()?.join(".gemini").join("config")
+        } else {
+            PathBuf::from(".agents")
         }
     } else if args.global {
         home()?.join(".claude")
