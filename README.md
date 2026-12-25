@@ -227,6 +227,12 @@ npx jev-reranker skills install --codex
 `--path <dir>` installs it anywhere else. The skill matches the installed CLI version, so run the
 command again after upgrading.
 
+For Antigravity CLI, install the skill from the main branch.
+
+```sh
+agy plugin install https://github.com/shinpr/jev-reranker
+```
+
 ## Benchmarks
 
 On three BEIR datasets, reranking BM25's top 30 raised nDCG@10 by 0.06 to 0.13:
